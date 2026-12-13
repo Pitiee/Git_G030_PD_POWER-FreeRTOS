@@ -1,0 +1,2 @@
+# G030_PD_POWER-FreeRTOS
+用于诱骗PD快充输出电压并进行降压输出的可调电压电源，使用STM32G030和FreeRTOS开发
