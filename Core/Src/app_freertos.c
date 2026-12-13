@@ -59,7 +59,7 @@ uint16_t ADCVal[4]={0};
 float Vref120 = 1.20; 
 
 
-
+volatile uint8_t ShowCore_V = 0;	
 uint8_t Sys_OK=0;
 
 uint8_t PD_Level = 12;
@@ -181,6 +181,7 @@ void StartLEDTask(void const * argument)
 void StartMainTask(void const * argument)
 {
   /* USER CODE BEGIN StartMainTask */
+	HAL_GPIO_WritePin(GPIOC,GPIO_PIN_14,GPIO_PIN_RESET);
 	uint16_t vrefint_cal = *VREFINT_CAL_ADDR;
 	Vref120 =(3.0f/4095.0f)*vrefint_cal;
 	Sys_OK=1;
@@ -216,21 +217,29 @@ void StartShowTask(void const * argument)
 		if(ADC1_Num==12)
 		{
 			ADC1_Num=0;
-			disnum(0,8,(uint8_t)(PwrV/10));
-			disnum(0,16,(uint8_t)PwrV%10);
-			dis8x16(0,24,(uint8_t *)dianhao);
-			disnum(0,32,(uint16_t)(PwrV*10)%10);
-			uint16_t iaa= PwrV*100;
-			disnum(0,40,iaa%10);
-			disnum(0,52,'V');
-			
-			disnum(0,8+64,(uint8_t)(Real_ADC2/10));
-			disnum(0,16+64,(uint8_t)Real_ADC2%10);
-			dis8x16(0,24+64,(uint8_t *)dianhao);
-			disnum(0,32+64,(uint16_t)(Real_ADC2*10)%10);
-			disnum(0,40+64,(uint16_t)(Real_ADC2*100)%10);
-			disnum(0,52+64,'V');
-			
+			uint16_t iaa;
+			if(ShowCore_V)
+			{
+				disnum(0,8,(uint8_t)(PwrV/10));
+				disnum(0,16,(uint8_t)PwrV%10);
+				dis8x16(0,24,(uint8_t *)dianhao);
+				disnum(0,32,(uint16_t)(PwrV*10)%10);
+				iaa= PwrV*100;
+				disnum(0,40,iaa%10);
+				disnum(0,52,'V');
+				
+				disnum(0,8+64,(uint8_t)(Vref120/10));
+				disnum(0,16+64,(uint8_t)Vref120%10);
+				dis8x16(0,24+64,(uint8_t *)dianhao);
+				disnum(0,32+64,(uint16_t)(Vref120*10)%10);
+				disnum(0,40+64,(uint16_t)(Vref120*100)%10);
+				disnum(0,52+64,'V');
+			}
+			else
+			{
+				cls1306_SingleSheet(0);
+				cls1306_SingleSheet(1);
+			}
 			disnum(2,8,(uint8_t)(Real_ADC3/10));
 			disnum(2,16,(uint8_t)Real_ADC3%10);
 			dis8x16(2,24,(uint8_t *)dianhao);
@@ -245,24 +254,23 @@ void StartShowTask(void const * argument)
 			iaa= Real_ADC1*100;
 			disnum(2,40+64,iaa%10);
 			disnum(2,52+64,'A');
-
 			
-			disnum(4,8,(uint8_t)(Vref120/10));
-			disnum(4,16,(uint8_t)Vref120%10);
-			dis8x16(4,24,(uint8_t *)dianhao);
-			disnum(4,32,(uint16_t)(Vref120*10)%10);
-			disnum(4,40,(uint16_t)(Vref120*100)%10);
-			disnum(4,52,'V');
+			
+			disnum(6,8+24,(uint8_t)(Real_ADC2/10));
+			disnum(6,16+24,(uint8_t)Real_ADC2%10);
+			dis8x16(6,24+24,(uint8_t *)dianhao);
+			disnum(6,32+24,(uint16_t)(Real_ADC2*10)%10);
+			disnum(6,40+24,(uint16_t)(Real_ADC2*100)%10);
+			disnum(6,52+24,'V');
 		}
 		if(HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_1))
-		{
-			disnum(6,16,'N');
-			disnum(6,24,'C');
+		{			disnum(6,8,'N');
+			disnum(6,16,'C');
 		}
 		else
 		{
-			disnum(6,16,'P');
-			disnum(6,24,'D');
+			disnum(6,8,'P');
+			disnum(6,16,'D');
 		}
 		disnum(6,32+64,'O');
 		if(HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_14))
@@ -287,11 +295,29 @@ void HAL_GPIO_EXTI_Falling_Callback(uint16_t GPIO_Pin)
 {
 	if(GPIO_Pin==GPIO_PIN_5)
   {
-    uint32_t i=300*1000;
-		while(i--);
+    uint32_t i=100*1000;
+		while(i--){};
     if(HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_5)==GPIO_PIN_RESET)
     {
 			HAL_GPIO_TogglePin(GPIOC,GPIO_PIN_14);
+    }
+  }
+	if(GPIO_Pin==GPIO_PIN_4)
+  {
+    uint32_t i=100*1000;
+		while(i--){};
+    if(HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_4)==GPIO_PIN_RESET)
+    {
+			i=1*1000*1000;
+			while((i>0)&&(HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_4)==GPIO_PIN_RESET)){i--;}
+			if(i<=1000)
+			{
+				ShowCore_V=ShowCore_V?0:1;
+			}
+			else
+			{
+				HAL_GPIO_TogglePin(GPIOA,GPIO_PIN_3);
+			}
     }
   }
 }
@@ -324,7 +350,7 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc)		//DMA²É¼¯Íê³ÉÖÐ¶Ï·þÎñº¯Ê
 		
 		/********************ÓÕÆ­µçÑ¹********************/
 		Real_ADC2=(ADC_Value2*PwrV/4096)/3*13;				///ÓÕÆ­µçÑ¹»»Ëã	
-		
+		Real_ADC2+=(Real_ADC2-5)*0.03;								///Ð£×¼ÇúÏß
 		/********************Êä³öµçÑ¹********************/
 		Real_ADC3=(ADC_Value3*PwrV/4096)/3*13;				///Êä³öµçÑ¹»»Ëã	
 		if(Real_ADC3>0.23)Real_ADC3-=0.3;							///¼õµô0.3V¶þ¼«¹ÜÑ¹½µ

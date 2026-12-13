@@ -39,6 +39,7 @@ void DatTo1306(uint8_t byte);
 void ComTo1306(uint8_t byte);
 void SSD1306_Init(void);
 void cls1306(void);
+void cls1306_SingleSheet(uint8_t Sheet);
 void dis32x8(uint8_t i,uint8_t j,uint8_t b,uint8_t *diss);
 void dis32x32(uint8_t a,uint8_t j,uint8_t *diss);
 void dis16x8(uint8_t i,uint8_t j,uint8_t b, uint8_t *diss);
