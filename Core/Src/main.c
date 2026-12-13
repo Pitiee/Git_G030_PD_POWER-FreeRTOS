@@ -30,11 +30,6 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
-//#include "SSD1306.h"
-//#include "nrf24L01.h"
-//#include "SHT40.h"
-
-//#include "Pitie.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -129,100 +124,6 @@ int main(void)
   MX_ADC1_Init();
   MX_IWDG_Init();
   /* USER CODE BEGIN 2 */
-//	char UID_Str[3]={0};
-//	else sprintf(UID_Str,"%s","00");
-//
-//	PCB_PWR_ON();
-  /* --------------------------------------进入唤醒工作分支--------------------------------------- */
-  /* 引脚WakeUp分支 */
-//  if((__HAL_PWR_GET_FLAG(PWR_FLAG_WUF1)==SET)||__HAL_RCC_GET_FLAG(PWR_SR2_REGLPS)==SET)
-//  {
-//		if(__HAL_PWR_GET_FLAG(PWR_FLAG_WUF1)==SET)
-//		{
-//			sprintf((char *)Send_Out,"%d%s;%s",1,UID_Str,"M01复位来自震动\r\n");
-//			Send_Out[0]=strlen((const char *)Send_Out)-1;
-//			NRF24L01_TxPacket(Send_Out); 
-//		}
-//		
-//		if(__HAL_RCC_GET_FLAG(PWR_SR2_REGLPS)==SET)
-//		{
-//			sprintf((char *)Send_Out,"%d%s;%s",1,UID_Str,"M02复位来自上电\r\n");
-//			Send_Out[0]=strlen((const char *)Send_Out)-1;
-//			NRF24L01_TxPacket(Send_Out); 
-//		}
-//	/* 初始化TIM（蜂鸣器） */
-//		HAL_TIM_PWM_Start(&htim3,TIM_CHANNEL_2);
-//		__HAL_TIM_SetCompare(&htim3,TIM_CHANNEL_2,0);
-
-//		/* 初始化1306 */
-//		SSD1306_Init();
-//		cls1306();
-//		SSD1306_ShowBack();
-
-//		/*打印温湿度到NRF*/
-//		float Real_ADC=2.82/4096*ADC_Get*2;
-//		sprintf((char *)Send_Out,"%d%s;Te%.2f;Hu%.2f;Ce%.2f;Sh%d%s",1,UID_Str,SHT40temperature,SHT40humidity,Real_ADC,1,"\r\n");
-//		
-//		Send_Out[0]=strlen((const char *)Send_Out)-1;
-//		NRF_RT_statue=1;                                    //这个变量用于控制是否进入NRF的IRQ中断
-//		statue2=0;
-//		if(statue1!=32&&statue2<3)
-//		{
-//			statue2++;
-//			statue1=NRF24L01_TxPacket(Send_Out);
-//		}
-//		NRF_RT_statue=0;                                    //这个变量用于控制是否进入NRF的IRQ中断
-//		/*打印NRF发送状态到显示屏*/
-//		SSD1306_ShowDat(6,40,statue1);
-
-//		/*打印湿度到显示屏*/
-//		SSD1306_ShowHumi();
-//		HAL_Delay(1000);
-////    GotoSleep();
-//  }
-//  /* 闹钟WakeUp分支 */
-//  else if(__HAL_RTC_ALARM_GET_FLAG(&hrtc, RTC_FLAG_WUTF)==SET)
-//  {  
-//		
-//		sprintf((char *)Send_Out,"%d%s;%s",1,UID_Str,"M03复位来自闹钟\r\n");
-//    Send_Out[0]=strlen((const char *)Send_Out)-1;
-//		NRF24L01_TxPacket(Send_Out);
-//		__HAL_RTC_ALARM_CLEAR_FLAG(&hrtc, RTC_FLAG_WUTF);
-
-//    /* 采集温湿度 */
-//    SHT40_Read_Dat(SHT40Buff);
-//    SHT40_Dat_To_Float(SHT40Buff,&SHT40temperature,&SHT40humidity);
-//		float Real_ADC=2.82/4096*ADC_Get*2;
-//		sprintf((char *)Send_Out,"%d%s;Te%.2f;Hu%.2f;Ce%.2f;Sh%d%s",1,UID_Str,SHT40temperature,SHT40humidity,Real_ADC,0,"\r\n");
-//    Send_Out[0]=strlen((const char *)Send_Out)-1;
-//    NRF_RT_statue=1;                                    //这个变量用于控制是否进入NRF的IRQ中断
-//    while(statue1!=32&&statue2<=3)
-//    {
-//      statue2++;
-//      statue1=NRF24L01_TxPacket(Send_Out);
-//    }
-//    NRF_RT_statue=0;                                    //这个变量用于控制是否进入NRF的IRQ中断
-//    HAL_Delay(20);               //等待20ms看看有没有消息发进来
-////    GotoSleep();
-//  }
-//	else
-//  {  
-//		sprintf((char *)Send_Out,"%d%s;%s",1,UID_Str,"E22未知原因的复位\r\n");
-//    Send_Out[0]=strlen((const char *)Send_Out)-1;
-//    NRF_RT_statue=1;                                    //这个变量用于控制是否进入NRF的IRQ中断
-////    if(statue1!=32&&statue2<=5)
-////    {
-////      if(statue2)T3C1_Beep_Sigle(8000,200);
-////      statue2++;
-////      statue1=NRF24L01_TxPacket(Send_Out);
-////    }
-////    NRF_RT_statue=0;                                    //这个变量用于控制是否进入NRF的IRQ中断
-////    HAL_Delay(20);               //等待20ms看看有没有消息发进来
-////    GotoSleep();
-//  }
-//	
-  /* -----------------------------------------程序正常工作时不会运行到这里，后面的都不会运行------------------------- */
-	
 	
   /* USER CODE END 2 */
 
@@ -238,19 +139,6 @@ int main(void)
 	
   while (1)
   {
-//		if(NRF24L01_IRQ_PIN_READ()==0)
-//		{
-//			uint8_t sta=NRF24L01_RxPacket(Receive);
-//			if(sta<=5)
-//			{
-//				Receive[32]=0;//加入字符串结束符
-//				NRF_Receive_tag=sta;
-//			}
-//		}
-
-		
-
-		
 
     /* USER CODE END WHILE */
 

@@ -30,7 +30,6 @@
 #include "Font.h"
 #include "iwdg.h"
 #include "adc.h"
-#include "Pitie.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
