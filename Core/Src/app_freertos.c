@@ -353,7 +353,9 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc)		//DMA²É¼¯Íê³ÉÖÐ¶Ï·þÎñº¯Ê
 		Real_ADC2+=(Real_ADC2-5)*0.03;								///Ð£×¼ÇúÏß
 		/********************Êä³öµçÑ¹********************/
 		Real_ADC3=(ADC_Value3*PwrV/4096)/3*13;				///Êä³öµçÑ¹»»Ëã	
-		if(Real_ADC3>0.23)Real_ADC3-=0.3;							///¼õµô0.3V¶þ¼«¹ÜÑ¹½µ
+		float V_doide = 0.3;													//¼ÆËã¶þ¼«¹ÜÑ¹½µ
+		V_doide+=Real_ADC1*0.4;
+		if(Real_ADC3>0.23)Real_ADC3-=V_doide;					///¼õµô¶þ¼«¹ÜÑ¹½µ
 		Real_ADC3+=(Real_ADC3-3)*0.03;								///Ð£×¼ÇúÏß
 		
 		ADC_Value1 = ADC_Value2  = ADC_Value3  = ADC_Value4 =0;
