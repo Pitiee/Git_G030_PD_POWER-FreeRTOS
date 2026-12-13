@@ -9,8 +9,8 @@ MDK-ARM/G030_SHT40/
 *.d
 *.crf
 *.axf
-*.hex
-*.bin
+# *.hex
+# *.bin
 *.elf
 *.map
 *.dep
