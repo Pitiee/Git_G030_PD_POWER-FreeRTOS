@@ -187,6 +187,10 @@ void StartMainTask(void const * argument)
   /* Infinite loop */
   for(;;)
   {
+		if(ADC1_Num==0)
+		{
+			ADC_Get();
+		}
 		osDelay(10);
   }
   /* USER CODE END StartMainTask */
@@ -209,49 +213,47 @@ void StartShowTask(void const * argument)
   /* Infinite loop */
   for(;;)
   {
-		ADC_Get();
-		osDelay(10);
-		disnum(0,8,(uint8_t)(PwrV/10));
-		disnum(0,16,(uint8_t)PwrV%10);
-		dis8x16(0,24,(uint8_t *)dianhao);
-		disnum(0,32,(uint16_t)(PwrV*10)%10);
-		uint16_t iaa= PwrV*100;
-		disnum(0,40,iaa%10);
-		disnum(0,52,'V');
-		
-		disnum(0,8+64,(uint8_t)(Real_ADC2/10));
-		disnum(0,16+64,(uint8_t)Real_ADC2%10);
-		dis8x16(0,24+64,(uint8_t *)dianhao);
-		disnum(0,32+64,(uint16_t)(Real_ADC2*10)%10);
-		disnum(0,40+64,(uint16_t)(Real_ADC2*100)%10);
-		disnum(0,52+64,'V');
-		
-		disnum(2,8,(uint8_t)(Real_ADC3/10));
-		disnum(2,16,(uint8_t)Real_ADC3%10);
-		dis8x16(2,24,(uint8_t *)dianhao);
-		disnum(2,32,(uint16_t)(Real_ADC3*10)%10);
-		disnum(2,40,(uint16_t)(Real_ADC3*100)%10);
-		disnum(2,52,'V');
-		
-		disnum(2,8+64,(uint8_t)(Real_ADC1/10));
-		disnum(2,16+64,(uint8_t)Real_ADC1%10);
-		dis8x16(2,24+64,(uint8_t *)dianhao);
-		disnum(2,32+64,(uint16_t)(Real_ADC1*10)%10);
-		iaa= Real_ADC1*100;
-		disnum(2,40+64,iaa%10);
-		disnum(2,52+64,'A');
-		
-		
-		
-		
-		disnum(4,8,(uint8_t)(Vref120/10));
-		disnum(4,16,(uint8_t)Vref120%10);
-		dis8x16(4,24,(uint8_t *)dianhao);
-		disnum(4,32,(uint16_t)(Vref120*10)%10);
-		disnum(4,40,(uint16_t)(Vref120*100)%10);
-		disnum(4,52,'V');
-		
-		
+		if(ADC1_Num==12)
+		{
+			ADC1_Num=0;
+			disnum(0,8,(uint8_t)(PwrV/10));
+			disnum(0,16,(uint8_t)PwrV%10);
+			dis8x16(0,24,(uint8_t *)dianhao);
+			disnum(0,32,(uint16_t)(PwrV*10)%10);
+			uint16_t iaa= PwrV*100;
+			disnum(0,40,iaa%10);
+			disnum(0,52,'V');
+			
+			disnum(0,8+64,(uint8_t)(Real_ADC2/10));
+			disnum(0,16+64,(uint8_t)Real_ADC2%10);
+			dis8x16(0,24+64,(uint8_t *)dianhao);
+			disnum(0,32+64,(uint16_t)(Real_ADC2*10)%10);
+			disnum(0,40+64,(uint16_t)(Real_ADC2*100)%10);
+			disnum(0,52+64,'V');
+			
+			disnum(2,8,(uint8_t)(Real_ADC3/10));
+			disnum(2,16,(uint8_t)Real_ADC3%10);
+			dis8x16(2,24,(uint8_t *)dianhao);
+			disnum(2,32,(uint16_t)(Real_ADC3*10)%10);
+			disnum(2,40,(uint16_t)(Real_ADC3*100)%10);
+			disnum(2,52,'V');
+			
+			disnum(2,8+64,(uint8_t)(Real_ADC1/10));
+			disnum(2,16+64,(uint8_t)Real_ADC1%10);
+			dis8x16(2,24+64,(uint8_t *)dianhao);
+			disnum(2,32+64,(uint16_t)(Real_ADC1*10)%10);
+			iaa= Real_ADC1*100;
+			disnum(2,40+64,iaa%10);
+			disnum(2,52+64,'A');
+
+			
+			disnum(4,8,(uint8_t)(Vref120/10));
+			disnum(4,16,(uint8_t)Vref120%10);
+			dis8x16(4,24,(uint8_t *)dianhao);
+			disnum(4,32,(uint16_t)(Vref120*10)%10);
+			disnum(4,40,(uint16_t)(Vref120*100)%10);
+			disnum(4,52,'V');
+		}
 		if(HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_1))
 		{
 			disnum(6,16,'N');
@@ -262,7 +264,6 @@ void StartShowTask(void const * argument)
 			disnum(6,16,'P');
 			disnum(6,24,'D');
 		}
-
 		disnum(6,32+64,'O');
 		if(HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_14))
 		{
@@ -309,7 +310,7 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc)		//DMA²É¼¯Íê³ÉÖÐ¶Ï·þÎñº¯Ê
 	}
 	else if(ADC1_Num==11)
 	{
-		ADC1_Num=0;
+		ADC1_Num=12;
 		ADC_Value1 = ADC_Value1/10;
 		ADC_Value2 = ADC_Value2/10;
 		ADC_Value3 = ADC_Value3/10;
