@@ -71,6 +71,7 @@ extern void SystemClock_Config(void);
 /* USER CODE END Variables */
 osThreadId LEDTaskHandle;
 osThreadId MainTaskHandle;
+osThreadId ShowTaskHandle;
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -113,6 +114,7 @@ void ADC_Get(void)
 
 void StartLEDTask(void const * argument);
 void StartMainTask(void const * argument);
+void StartShowTask(void const * argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -151,6 +153,10 @@ void MX_FREERTOS_Init(void) {
   osThreadDef(MainTask, StartMainTask, osPriorityAboveNormal, 0, 128);
   MainTaskHandle = osThreadCreate(osThread(MainTask), NULL);
 
+  /* definition and creation of ShowTask */
+  osThreadDef(ShowTask, StartShowTask, osPriorityIdle, 0, 128);
+  ShowTaskHandle = osThreadCreate(osThread(ShowTask), NULL);
+
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
   /* USER CODE END RTOS_THREADS */
@@ -186,16 +192,33 @@ void StartLEDTask(void const * argument)
 void StartMainTask(void const * argument)
 {
   /* USER CODE BEGIN StartMainTask */
-	osDelay(50);
+	while(!Sys_OK){osDelay(10);}
+  /* Infinite loop */
+  for(;;)
+  {
+		ADC_Get();
+		osDelay(10);
+  }
+  /* USER CODE END StartMainTask */
+}
+
+/* USER CODE BEGIN Header_StartShowTask */
+/**
+* @brief Function implementing the ShowTask thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_StartShowTask */
+void StartShowTask(void const * argument)
+{
+  /* USER CODE BEGIN StartShowTask */
+	while(!Sys_OK){osDelay(10);}
+	osDelay(100);
 	SSD1306_Init();
 	cls1306();
   /* Infinite loop */
   for(;;)
   {
-//		SSD1306_Init();
-//		cls1306();
-		ADC_Get();
-		
 		disnum(0,8,(uint8_t)(PwrV/10));
 		disnum(0,16,(uint8_t)PwrV%10);
 		dis8x16(0,24,(uint8_t *)dianhao);
@@ -254,9 +277,9 @@ void StartMainTask(void const * argument)
 			disnum(6,48+64,'F');
 		}
 		HAL_IWDG_Refresh(&hiwdg);
-		osDelay(10);
+    osDelay(10);
   }
-  /* USER CODE END StartMainTask */
+  /* USER CODE END StartShowTask */
 }
 
 /* Private application code --------------------------------------------------*/
