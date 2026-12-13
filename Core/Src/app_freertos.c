@@ -50,18 +50,15 @@
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN Variables */
 
-/*与显示相关的全局变量*/
-uint8_t PageSave=0xff;
-uint8_t page=0;
-int8_t main_choice=0;
-int8_t page4_choice=0;
-int8_t page3_choice=0;
-
+/*与ADC相关的全局变量*/
 uint32_t ADC_Value1=0,ADC_Value2=0,ADC_Value3=0;
 double  Real_ADC1,Real_ADC2,Real_ADC3;
 double PwrV=3.3;
 uint8_t ADC1_Num = 0;	
 uint16_t ADCVal[3]={0};
+
+
+
 
 uint8_t Sys_OK=0;
 
@@ -75,14 +72,6 @@ osThreadId ShowTaskHandle;
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
-
-void SSD1306_ShowDat(uint8_t a,uint8_t j,uint8_t statue)
-{
-  disnum(a,j,statue/10);
-  disnum(a,j+8,statue%10);
-}
-
-
 void stop_do()
 {
 	HAL_GPIO_WritePin(GPIOA,GPIO_PIN_7,GPIO_PIN_SET);
@@ -197,6 +186,7 @@ void StartMainTask(void const * argument)
   for(;;)
   {
 		ADC_Get();
+		Sys_OK=1;
 		osDelay(10);
   }
   /* USER CODE END StartMainTask */
