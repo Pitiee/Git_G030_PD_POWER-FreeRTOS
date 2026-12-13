@@ -166,7 +166,7 @@ void StartLEDTask(void const * argument)
   /* Infinite loop */
   for(;;)
   {
-	
+		osDelay(10);
   }
   /* USER CODE END StartLEDTask */
 }
@@ -181,12 +181,10 @@ void StartLEDTask(void const * argument)
 void StartMainTask(void const * argument)
 {
   /* USER CODE BEGIN StartMainTask */
-	while(!Sys_OK){osDelay(10);}
+	Sys_OK=1;
   /* Infinite loop */
   for(;;)
   {
-		ADC_Get();
-		Sys_OK=1;
 		osDelay(10);
   }
   /* USER CODE END StartMainTask */
@@ -209,6 +207,7 @@ void StartShowTask(void const * argument)
   /* Infinite loop */
   for(;;)
   {
+		ADC_Get();
 		disnum(0,8,(uint8_t)(PwrV/10));
 		disnum(0,16,(uint8_t)PwrV%10);
 		dis8x16(0,24,(uint8_t *)dianhao);
