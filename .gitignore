@@ -1,0 +1,20 @@
+# Keil MDK build output
+MDK-ARM/G030_SHT40/
+*.uvguix.*
+*.lst
+
+# Object / listing / image files
+*.o
+*.obj
+*.d
+*.crf
+*.axf
+*.hex
+*.bin
+*.elf
+*.map
+*.dep
+*.lnp
+*.sct
+*.iex
+*.build_log.htm
