@@ -65,14 +65,7 @@ uint16_t ADCVal[3]={0};
 
 uint8_t Sys_OK=0;
 
-
-
 uint8_t PD_Level = 12;
-
-
-
-
-
 
 extern void SystemClock_Config(void);
 /* USER CODE END Variables */
@@ -81,106 +74,6 @@ osThreadId MainTaskHandle;
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
-
-
-void SSD1306_ShowPage(uint8_t page)
-{
-	cls1306();
-	switch(page)
-	{
-		case 0:
-		{
-			dis16x16(0,8,(uint8_t *)kaiguanmoni1);
-			dis16x16(0,24,(uint8_t *)kaiguanmoni2);
-			dis16x16(0,40,(uint8_t *)kaiguanmoni3);
-			dis16x16(0,56,(uint8_t *)kaiguanmoni4); 
-			
-			dis16x16(2,8,(uint8_t *)shebeidangai1);
-			dis16x16(2,24,(uint8_t *)shebeidangai2);
-			dis16x16(2,40,(uint8_t *)shebeidangai3);
-			dis16x16(2,56,(uint8_t *)shebeidangai4); 
-			
-			dis16x16(4,8,(uint8_t *)guangbozhiling1);
-			dis16x16(4,24,(uint8_t *)guangbozhiling2);
-			dis16x16(4,40,(uint8_t *)guangbozhiling3);
-			dis16x16(4,56,(uint8_t *)guangbozhiling4); 
-
-			
-			dis8x16(6,0,(uint8_t *)zuojiantou);
-			dis8x16(6,40,(uint8_t *)youjiantou);
-			dis16x16_N(6,8,(uint8_t *)shuoming1);
-			dis16x16_N(6,24,(uint8_t *)shuoming2);
-			
-			dis8x16(6,64,(uint8_t *)zuojiantou);
-			dis8x16(6,104,(uint8_t *)youjiantou);
-			dis16x16_N(6,72,(uint8_t *)queren1);
-			dis16x16_N(6,88,(uint8_t *)queren2);
-			
-			dis8x16(main_choice*2,104,(uint8_t *)zuojiantou);
-			break;
-		}
-		
-		case 3:
-		{
-			dis16x16(0,8,(uint8_t *)kaiguanfujindeng1);
-			dis16x16(0,24,(uint8_t *)kaiguanfujindeng3);
-			dis16x16(0,40,(uint8_t *)kaiguanfujindeng4);
-			dis16x16(0,56,(uint8_t *)kaiguanfujindeng5); 
-			
-			dis16x16(2,8,(uint8_t *)kaiguanfujindeng2);
-			dis16x16(2,24,(uint8_t *)kaiguanfujindeng3);
-			dis16x16(2,40,(uint8_t *)kaiguanfujindeng4);
-			dis16x16(2,56,(uint8_t *)kaiguanfujindeng5); 
-			
-//			dis16x16(4,8,(uint8_t *)guangbozhiling1);
-//			dis16x16(4,24,(uint8_t *)guangbozhiling2);
-//			dis16x16(4,40,(uint8_t *)guangbozhiling3);
-//			dis16x16(4,56,(uint8_t *)guangbozhiling4); 
-
-			
-			dis8x16(6,0,(uint8_t *)zuojiantou);
-			dis8x16(6,40,(uint8_t *)youjiantou);
-			dis16x16_N(6,8,(uint8_t *)fanhui1);
-			dis16x16_N(6,24,(uint8_t *)fanhui2);
-			
-			dis8x16(6,64,(uint8_t *)zuojiantou);
-			dis8x16(6,104,(uint8_t *)youjiantou);
-			dis16x16_N(6,72,(uint8_t *)queren1);
-			dis16x16_N(6,88,(uint8_t *)queren2);
-			
-			dis8x16(page3_choice*2,104,(uint8_t *)zuojiantou);
-			break;
-		}
-		
-		case 4:
-		{
-			/*Ìí¼Ó¿ª¹Ø*/
-			dis16x16(0,8,(uint8_t *)tianjia1);
-			dis16x16(0,24,(uint8_t *)tianjia2);
-			dis16x16(0,40,(uint8_t *)kaiguanmoni1);
-			dis16x16(0,56,(uint8_t *)kaiguanmoni2); 
-			/*ÖØÖÃµÆ¾ß*/
-			dis16x16(2,8,(uint8_t *)chongzhi1);
-			dis16x16(2,24,(uint8_t *)chongzhi2);
-			dis16x16(2,40,(uint8_t *)daoXgedengjv3);
-			dis16x16(2,56,(uint8_t *)daoXgedengjv4);
-			/*<·µ»Ø>*/
-			dis8x16(6,0,(uint8_t *)zuojiantou);
-			dis8x16(6,40,(uint8_t *)youjiantou);
-			dis16x16_N(6,8,(uint8_t *)fanhui1);
-			dis16x16_N(6,24,(uint8_t *)fanhui2);
-			/*<È·ÈÏ>*/
-			dis8x16(6,64,(uint8_t *)zuojiantou);
-			dis8x16(6,104,(uint8_t *)youjiantou);
-			dis16x16_N(6,72,(uint8_t *)queren1);
-			dis16x16_N(6,88,(uint8_t *)queren2);
-			
-			dis8x16(page4_choice*2,104,(uint8_t *)zuojiantou);
-			break;
-		}
-	}
-
-}
 
 void SSD1306_ShowDat(uint8_t a,uint8_t j,uint8_t statue)
 {
@@ -202,7 +95,6 @@ void stop_do()
 	HAL_GPIO_WritePin(GPIOA,GPIO_PIN_7,GPIO_PIN_RESET);
 	HAL_Delay(5);
 	SSD1306_Init();
-	SSD1306_ShowPage(page);
 
 	HAL_ResumeTick();
 	SysTick->CTRL  |= SysTick_CTRL_TICKINT_Msk;
@@ -399,26 +291,6 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc)		//DMA²É¼¯Íê³ÉÖÐ¶Ï·þÎñº¯Ê
 		ADC_Value1 = ADC_Value1/10;
 		ADC_Value2 = ADC_Value2/10;
 		ADC_Value3 = ADC_Value3/10;
-
-//		if(HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_1)==GPIO_PIN_RESET)
-//		{
-//			if((HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_2)==GPIO_PIN_RESET)&&(HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_3)==GPIO_PIN_RESET))
-//			{
-//				PwrV=(9*0.2308*4096)/ADC_Value2;				//PwrV=(12/13*3*4096)/ADC_Value2;
-//			}
-//			else if((HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_2)==GPIO_PIN_RESET)&&(HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_3)==GPIO_PIN_SET))
-//			{
-//				PwrV=(12*0.2308*4096)/ADC_Value2;				//PwrV=(12/13*3*4096)/ADC_Value2;
-//			}
-//			else if((HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_2)==GPIO_PIN_SET)&&(HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_3)==GPIO_PIN_SET))
-//			{
-//				PwrV=(15*0.2308*4096)/ADC_Value2;				//PwrV=(12/13*3*4096)/ADC_Value2;
-//			}
-//			else if((HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_2)==GPIO_PIN_SET)&&(HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_3)==GPIO_PIN_RESET))
-//			{
-//				PwrV=(20*0.2308*4096)/ADC_Value2;				//PwrV=(12/13*3*4096)/ADC_Value2;
-//			}
-//		}
 		
 		Real_ADC1=(ADC_Value1*PwrV/4096);
 		Real_ADC2=(ADC_Value2*PwrV/4096)/3*13;
